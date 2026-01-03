@@ -1,0 +1,109 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+body{
+    background-color:#2d2d2d;
+}
+
+#container{
+    margin-left:300px;
+}
+
+
+.img-prod{
+  
+    display: flex;
+    margin-left: 100px;
+}
+
+.cart-content{
+    width: 700px;
+    height: 400px;
+    display: flex;
+    margin-top: 80px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+   
+}
+
+.total-price{
+    width: 600px;
+    height: 100px;
+    background-color: rgb(28, 204, 28);
+    margin-top: 250px;
+    margin-left: 90px;
+    padding-left: 200px;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    border-radius: 20px;
+    
+
+}
+.product-info{
+    width: 900px;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif ;
+    background-color:#fefae0 ;
+    border: 3px solid rgb(248, 246, 246);
+    margin-top: 30px;
+    margin-left: 30px;
+}
+
+img{
+    width: 270px;
+    height: 300px;
+    margin-left: -35px;
+}
+
+#imge{
+   
+    width: 300px;
+}
+
+.product-details{
+    width: 500px;
+    height: 350px;
+    padding-left: 30px;
+    padding-top: 30px;
+    font-size: 25px;
+    color:#111827;
+    
+
+}
+
+#remove-btn{
+    height: 40px;
+    width: 200px;
+    margin-left: -250px;
+    margin-top: 250px;
+    background-color: #dda15e;
+    border-radius: 8px;
+    border: none;
+    color: white;
+}
+#remove-btn:hover{
+    background-color: #f48c06;
+    cursor: pointer;
+}
+#home{
+    height:35px;
+    width: 100px;
+    padding-left: 25px;
+    padding-top: 5px;
+    border-radius: 5px;
+}
+a{
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 30px;
+}
