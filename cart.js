@@ -55,7 +55,11 @@
 
 
 
-
+// Check authentication before showing cart
+if (!window.auth || !window.auth.protectPage()) {
+    // Will redirect to login page if not authenticated
+    // The protectPage function handles the redirection
+}
 
 // Add this to cart.js at the beginning
 function requireLogin() {

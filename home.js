@@ -48,6 +48,72 @@ function fetchProduct(product){
 
 fetchData();
 
+
+// Authentication functions
+function checkAuthStatus() {
+    const currentUser = localStorage.getItem('currentUser');
+    const authButtons = document.getElementById('authButtons');
+    const userProfile = document.getElementById('userProfile');
+    const userName = document.getElementById('userName');
+    const logoutBtn = document.getElementById('logoutBtn');
+    
+    if (currentUser) {
+        const user = JSON.parse(currentUser);
+        
+        // Hide auth buttons, show user profile
+        if (authButtons) authButtons.style.display = 'none';
+        if (userProfile) {
+            userProfile.style.display = 'flex';
+            if (userName) {
+                userName.textContent = user.fullName.split(' ')[0]; // Show first name
+            }
+        }
+        
+        // Add logout functionality
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('sessionExpiry');
+                window.location.reload();
+            });
+        }
+    } else {
+        // Show auth buttons, hide user profile
+        if (authButtons) authButtons.style.display = 'flex';
+        if (userProfile) userProfile.style.display = 'none';
+    }
+}
+
+// Update cart count
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartCount = document.getElementById('cartCount');
+    if (cartCount) {
+        cartCount.textContent = cart.length;
+        
+        // Also update the cart icon pseudo-element
+        const cartIcon = document.querySelector('.fa-cart-shopping');
+        if (cartIcon) {
+            cartIcon.setAttribute('data-count', cart.length);
+        }
+    }
+}
+
+// Initialize when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    checkAuthStatus();
+    updateCartCount();
+    
+    // Check auth status every second (for quick updates after login)
+    setInterval(checkAuthStatus, 1000);
+    setInterval(updateCartCount, 1000);
+});
+
+// Rest of your existing home.js code...
+
+
+
 // Check authentication status
 function checkAuthStatus() {
     const currentUser = localStorage.getItem('currentUser');

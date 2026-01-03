@@ -21,21 +21,21 @@ function togglePassword(fieldId) {
 }
 
 // Show message function
-function showMessage(text, type) {
+function showMessage(text, type, duration = 5000) {
     messageDiv.textContent = text;
     messageDiv.className = `message ${type}`;
     messageDiv.style.display = 'block';
     
-    // Auto hide after 5 seconds
     setTimeout(() => {
         messageDiv.style.display = 'none';
-    }, 5000);
+    }, duration);
 }
 
 // Check if user is already logged in
 function checkLoggedIn() {
     const currentUser = localStorage.getItem('currentUser');
     if (currentUser) {
+        // Already logged in, redirect to home
         window.location.href = '../home.html';
     }
 }
@@ -76,7 +76,7 @@ loginForm.addEventListener('submit', function(e) {
         id: user.id,
         fullName: user.fullName,
         email: user.email,
-        remember: remember
+        cart: user.cart || []
     };
     
     // Save to localStorage
@@ -90,9 +90,9 @@ loginForm.addEventListener('submit', function(e) {
     }
     
     // Show success message
-    showMessage('Login successful! Redirecting...', 'success');
+    showMessage('Login successful! Redirecting to home page...', 'success', 1500);
     
-    // Redirect to home page
+    // Redirect to home page after 1.5 seconds
     setTimeout(() => {
         window.location.href = '../home.html';
     }, 1500);
@@ -140,12 +140,19 @@ window.addEventListener('click', function(e) {
     }
 });
 
+// Close modal with Escape key
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closeModal();
+    }
+});
+
 // Social login buttons
 document.querySelectorAll('.social-btn').forEach(btn => {
     btn.addEventListener('click', function() {
-        showMessage('Social login will be implemented soon!', 'success');
+        showMessage('Social login feature coming soon!', 'success');
     });
 });
 
-// Initialize
+// Initialize - Check if already logged in
 checkLoggedIn();

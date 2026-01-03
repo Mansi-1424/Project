@@ -1,43 +1,70 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GoKart Shopping</title>
     <link rel="stylesheet" href="./home.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    
 </head>
 <body>
     
     <nav>
-        <div>
+        <div class="logo-container">
             <h1>
-            <a href=" " style="font-size: 30px">
-                <strong style="color: red; font-size: 40px">G</strong>oKart
-            </a>
+                <a href="./home.html" style="font-size: 30px">
+                    <strong style="color: red; font-size: 40px">G</strong>oKart
+                </a>
             </h1>
         </div>
 
         <div id="main">
-            <a href="./home.html">Home</a></div>
-            <a href="./Auth/login.html">Login</a>
-            <a href="./Auth/register.html">Register</a>
-
-            <div id="searchBox">
-                <div id="icon"><i class="fa-solid fa-magnifying-glass"></i></div>
-                <input type="search"  id="searchProduct" placeholder="Start Shopping Now ...">
-            </div>
-
-            <div>
-                <a href="./cart.html"> <i class="fa-solid fa-cart-shopping"></i></a>
-            </div>
+            <a href="./home.html">Home</a>
+        </div>
         
+        <div id="searchBox">
+            <div id="icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <input type="search" id="searchProduct" placeholder="Start Shopping Now ...">
+        </div>
+
+        <!-- Auth Buttons -->
+        <div class="auth-buttons" id="authButtons">
+            <a href="./Auth/login.html" class="login-btn-nav" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i>
+                Login
+            </a>
+            <a href="./Auth/register.html" class="register-btn-nav" id="registerBtn">
+                <i class="fas fa-user-plus"></i>
+                Register
+            </a>
+        </div>
+
+        <!-- User Profile (Hidden by default) -->
+        <div class="user-profile" id="userProfile" style="display: none;">
+            <div class="user-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <span class="user-name" id="userName"></span>
+            <div class="user-dropdown">
+                <a href="#" class="dropdown-item"><i class="fas fa-user"></i> My Profile</a>
+                <a href="#" class="dropdown-item"><i class="fas fa-shopping-bag"></i> My Orders</a>
+                <a href="#" class="dropdown-item" onclick="auth.logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+
+        <div class="cart-icon-container">
+            <a href="./cart.html"> 
+                <i class="fa-solid fa-cart-shopping" id="cartIcon"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+        </div>
     </nav>
+    
     <div id="containerBox"></div>
 
-
-
+    <!-- Load auth utilities FIRST -->
+    <script src="./auth/auth.js"></script>
     <script src="./home.js"></script>
 </body>
 </html>
